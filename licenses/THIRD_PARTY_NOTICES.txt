@@ -1,0 +1,9 @@
+BeziCast includes inference components from Black Forest Labs FLUX, TaylorSeer, and Tencent HunyuanVideo.
+
+FLUX upstream: https://github.com/black-forest-labs/flux
+TaylorSeer upstream: https://github.com/Shenyi-Z/TaylorSeer
+HunyuanVideo upstream: https://github.com/Tencent/HunyuanVideo
+
+Modified files are marked with a BeziCast integration notice. Modifications provide Bezier hidden-state prediction, fixed inference presets, and portable loading. Original upstream notices and license texts are retained in the distribution.
+
+Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright © 2024 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.

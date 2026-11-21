@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.cache/
+weights/
+outputs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.log
+*.mp4
+*.zip
+*.tar.gz

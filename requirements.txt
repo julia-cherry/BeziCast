@@ -1,0 +1,27 @@
+# Base dependencies: python -m pip install -r requirements.txt
+# FLUX additionally requires (install after the base dependencies):
+#   python -m pip install --no-deps invisible-watermark==0.2.0
+# --no-deps preserves the headless OpenCV installation below.
+# HunyuanVideo additionally requires a matching CUDA toolkit and:
+#   python -m pip install ninja
+#   python -m pip install flash-attn==2.7.4.post1 --no-build-isolation
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.57.6
+tokenizers==0.22.2
+diffusers==0.33.1
+accelerate==1.8.1
+einops==0.7.0
+numpy>=1.24,<2
+safetensors>=0.4.3
+sentencepiece==0.2.0
+protobuf
+huggingface-hub>=0.34,<1
+Pillow
+tqdm
+loguru
+packaging
+imageio==2.34.0
+imageio-ffmpeg==0.6.0
+opencv-python-headless==4.9.0.80
+PyWavelets==1.6.0

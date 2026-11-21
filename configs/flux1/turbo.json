@@ -1,0 +1,35 @@
+{
+  "model": "flux1",
+  "preset": "turbo",
+  "inference": {
+    "width": 1024,
+    "height": 1024,
+    "num_steps": 50,
+    "guidance": 3.5,
+    "seed": 0
+  },
+  "cache": {
+    "forecast_method": "bezier",
+    "forecast_target": "hidden_state",
+    "bezier_basis": "bernstein",
+    "bezier_control_mode": "free",
+    "bezier_num_control_points": 4,
+    "bezier_coordinate_mode": "t",
+    "bezier_u_max": 1.5,
+    "fresh_threshold": 6,
+    "scheduler_mode": "fixed",
+    "bezier_time_weight_mode": "uniform",
+    "bezier_curvature_reg_lambda": 0.0,
+    "fit_window": 4,
+    "first_enhance_override": 3,
+    "bezier_ridge_lambda": 0.5,
+    "bezier_blend_alpha": 1.0,
+    "bezier_simplex_guardrail": false,
+    "bezier_guardrail_mode": "adaptive",
+    "bezier_guardrail_l1_threshold": 2.5,
+    "bezier_guardrail_negative_threshold": 0.5,
+    "bezier_guardrail_max_beta": 0.3,
+    "bezier_last_value_fallback": true,
+    "bezier_tail_full_steps": 0
+  }
+}

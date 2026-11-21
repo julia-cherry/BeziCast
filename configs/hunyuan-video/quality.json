@@ -1,0 +1,25 @@
+{
+  "model": "hunyuan-video",
+  "preset": "quality",
+  "inference": {
+    "width": 960,
+    "height": 544,
+    "frames": 49,
+    "num_steps": 50,
+    "guidance": 6.0,
+    "seed": 42
+  },
+  "cache": {
+    "cache_mode": "our_bezier",
+    "first_enhance_override": 5,
+    "fresh_threshold": 5,
+    "fit_window": 6,
+    "bezier_ridge_lambda": 0.5,
+    "bezier_blend_alpha": 1.0,
+    "bezier_simplex_guardrail": false,
+    "bezier_num_control_points": 4,
+    "bezier_coordinate_mode": "t",
+    "bezier_u_max": 1.5,
+    "hidden_state_start_step": 0
+  }
+}
