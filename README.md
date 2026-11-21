@@ -15,8 +15,6 @@
   <a href="https://arxiv.org/pdf/2610.16448"><img src="https://img.shields.io/badge/Paper-PDF-blue.svg" alt="Paper PDF"></a>
 </p>
 
-<p align="center"><strong>English</strong> · <a href="README_zh.md">简体中文</a></p>
-
 <p align="center">
   <a href="#overview">Overview</a> &nbsp;·&nbsp; <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp; <a href="#model-weights">Model Weights</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
 </p>
