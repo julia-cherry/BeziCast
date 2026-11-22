@@ -33,9 +33,9 @@ Selected examples comparing BeziCast with the full model and TaylorSeer at simil
 
 ### FLUX.1-dev
 
-![Three FLUX.1-dev examples: a panda making latte art, a yellow book and red vase, and a bicycle on a boat. Columns show the full model, TaylorSeer, and BeziCast.](assets/flux_comparison.jpg)
+![Three FLUX.1-dev examples: a panda making latte art, a green cup and blue cell phone, and a bicycle on a boat. Columns show the full model, TaylorSeer, and BeziCast.](assets/flux_comparison.jpg)
 
-BeziCast uses the **fast** preset. Rows use seeds **30**, **19** and **116**, respectively; prompts are shown in the figure. Speedups are calibrated configuration-level estimates.
+BeziCast uses the **fast** preset. Rows use seeds **30**, **18** and **116**, respectively; prompts are shown in the figure. Speedups are calibrated configuration-level estimates.
 
 ### HunyuanVideo
 
