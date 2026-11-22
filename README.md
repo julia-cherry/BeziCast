@@ -29,24 +29,26 @@ This release supports **FLUX.1-dev** image generation and **HunyuanVideo** text-
 
 ## Quick Start
 
-Prepare the [model weights](#model-weights), then run either example below. Both models automatically use the **quality** official preset.
+Prepare the [model weights](#model-weights), then run either example below. These examples use **fast** for FLUX.1-dev and **quality** for HunyuanVideo, with fixed seeds. If `--preset` is omitted, both models default to **quality**.
 
 ### FLUX.1-dev · Image generation
 
 ```bash
-python infer.py --model flux1 \
+python infer.py --model flux1 --preset fast \
   --weights weights/flux1 \
-  --prompt "A lighthouse on a rocky coast at sunset" \
-  --output outputs/lighthouse.png
+  --prompt "A green cup and a blue cell phone." \
+  --seed 18 \
+  --output outputs/cup_and_phone.png
 ```
 
 ### HunyuanVideo · Video generation
 
 ```bash
-python infer.py --model hunyuan-video \
+python infer.py --model hunyuan-video --preset quality \
   --weights weights/hunyuan-video \
-  --prompt "A lighthouse on a rocky coast, waves moving gently at sunset" \
-  --output outputs/lighthouse.mp4
+  --prompt "a horse running to join a herd of its kind" \
+  --seed 42 \
+  --output outputs/running_horses.mp4
 ```
 
 Each output is saved with a JSON file recording the prompt, seed and effective configuration. Existing files are preserved unless `--overwrite` is passed. FLUX images retain the upstream invisible watermark; videos are saved at 24 FPS.
