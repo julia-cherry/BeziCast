@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> &nbsp;·&nbsp; <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp; <a href="#model-weights">Model Weights</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
+  <a href="#overview">Overview</a> &nbsp;·&nbsp; <a href="#qualitative-results">Qualitative Results</a> &nbsp;·&nbsp; <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp; <a href="#model-weights">Model Weights</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
 </p>
 
 ---
@@ -26,6 +26,31 @@
 Official inference code for [BeziCast](https://arxiv.org/abs/2610.16448), a training-free diffusion acceleration method. BeziCast forecasts denoising representations along Bézier trajectories fitted with Tikhonov regularization, with an optional guardrail for extrapolation.
 
 This release supports **FLUX.1-dev** image generation and **HunyuanVideo** text-to-video generation through a shared inference entry point.
+
+## Qualitative Results
+
+Selected examples comparing BeziCast with the full model and TaylorSeer at similar acceleration. Each comparison uses the same prompt, seed and generation settings across methods. These examples illustrate preservation of the full model's output.
+
+### FLUX.1-dev
+
+![Three FLUX.1-dev examples: a green cup and blue phone, a panda making latte art, and a bicycle on a boat. Columns show the full model, TaylorSeer, and BeziCast.](assets/flux_comparison.jpg)
+
+BeziCast uses the **fast** preset. Rows use seeds **18**, **30** and **116**, respectively; prompts are shown in the figure. Speedups are calibrated configuration-level estimates.
+
+### HunyuanVideo
+
+![Frames 0, 16, 32 and 48 of horses running. Rows show the full model, TaylorSeer, and BeziCast; BeziCast preserves the two-horse scene in the reference.](assets/hunyuan_video_comparison.jpg)
+
+BeziCast uses the **quality** preset with **seed 42**. All methods are shown at the same four frame indices. Speedups come from a separate same-GPU timing set of three prompts with three repetitions each; they are configuration averages, not timings of these individual frames.
+
+<details>
+<summary><strong>Comparison settings</strong></summary>
+
+- **FLUX.1-dev:** 1024 × 1024, 50 steps, guidance 3.5. TaylorSeer uses second-order prediction, 4 initial full steps and a refresh interval of 6. BeziCast uses the released [fast configuration](configs/flux1/fast.json).
+- **HunyuanVideo:** 960 × 544, 49 frames at 24 FPS, 50 steps, embedded CFG 6 and flow shift 7. TaylorSeer uses first-order prediction, 3 initial full steps and a refresh interval of 4. BeziCast uses the released [quality configuration](configs/hunyuan-video/quality.json).
+- Acceleration is approximately matched. Images and video frames are resized uniformly for display, without cropping or retouching. These are selected qualitative examples, rather than an aggregate quality evaluation.
+
+</details>
 
 ## Quick Start
 
@@ -99,14 +124,16 @@ Select another official preset with `--preset fast` or `--preset turbo`. Complet
 ```bash
 python infer.py --model hunyuan-video --preset turbo \
   --weights weights/hunyuan-video \
-  --prompt "A sailboat crossing a calm lake" \
-  --output outputs/sailboat.mp4
+  --prompt "a horse running to join a herd of its kind" \
+  --seed 42 \
+  --output outputs/running_horses_turbo.mp4
 ```
 
 Inspect the effective configuration without loading a model:
 
 ```bash
-python infer.py --model flux1 --prompt "A sailboat" --dry-run
+python infer.py --model flux1 --preset fast \
+  --prompt "A green cup and a blue cell phone." --seed 18 --dry-run
 ```
 
 Use `--seed`, `--width`, `--height`, `--steps` and, for video, `--frames` to override generation settings. Width and height must be positive multiples of 16; video frame count must be `4k+1`. The official presets use a 50-step schedule. Run `python infer.py --help` for all options.
