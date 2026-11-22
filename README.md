@@ -33,9 +33,9 @@ Selected examples comparing BeziCast with the full model and TaylorSeer at simil
 
 ### FLUX.1-dev
 
-![Three FLUX.1-dev examples: a green cup and blue phone, a panda making latte art, and a bicycle on a boat. Columns show the full model, TaylorSeer, and BeziCast.](assets/flux_comparison.jpg)
+![Three FLUX.1-dev examples: a panda making latte art, a yellow book and red vase, and a bicycle on a boat. Columns show the full model, TaylorSeer, and BeziCast.](assets/flux_comparison.jpg)
 
-BeziCast uses the **fast** preset. Rows use seeds **18**, **30** and **116**, respectively; prompts are shown in the figure. Speedups are calibrated configuration-level estimates.
+BeziCast uses the **fast** preset. Rows use seeds **30**, **19** and **116**, respectively; prompts are shown in the figure. Speedups are calibrated configuration-level estimates.
 
 ### HunyuanVideo
 
@@ -61,9 +61,9 @@ Prepare the [model weights](#model-weights), then run either example below. Thes
 ```bash
 python infer.py --model flux1 --preset fast \
   --weights weights/flux1 \
-  --prompt "A green cup and a blue cell phone." \
-  --seed 18 \
-  --output outputs/cup_and_phone.png
+  --prompt "A panda making latte art." \
+  --seed 30 \
+  --output outputs/panda_latte.png
 ```
 
 ### HunyuanVideo · Video generation
@@ -133,7 +133,7 @@ Inspect the effective configuration without loading a model:
 
 ```bash
 python infer.py --model flux1 --preset fast \
-  --prompt "A green cup and a blue cell phone." --seed 18 --dry-run
+  --prompt "A panda making latte art." --seed 30 --dry-run
 ```
 
 Use `--seed`, `--width`, `--height`, `--steps` and, for video, `--frames` to override generation settings. Width and height must be positive multiples of 16; video frame count must be `4k+1`. The official presets use a 50-step schedule. Run `python infer.py --help` for all options.
