@@ -7,7 +7,7 @@
 <p align="center"><strong>Accepted at NeurIPS 2026</strong></p>
 
 <p align="center">
-  Lei Zhu, Mujie Lin, Ruochong Zheng, Guangyi Wang, Hao Li, Peng Jin, Chang Liu, Jie Chen
+  Lei Zhu*, Mujie Lin*, Ruochong Zheng, Guangyi Wang, Hao Li, Peng Jin, Chang Liu, Jie Chen
 </p>
 
 <p align="center">
